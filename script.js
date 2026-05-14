@@ -287,15 +287,15 @@
  
  // Fonction pour supprimer un tweet spécifique
  function deleteTweet(tweetId) {
-    if (confirm("Voulez-vous vraiment supprimer ce post ?")) {
-        // 1. On nettoie le tableau (Données)
-        // On compare en transformant en String pour éviter les erreurs de type
-        tweets = tweets.filter(t => String(t.id) !== String(tweetId));
-
-        // 2. On sauvegarde le tableau vide (Persistance)
+    // On convertit tout en String pour être sûr que la comparaison fonctionne
+    const idAchercher = String(tweetId);
+    
+    if (confirm("Supprimer ce post ?")) {
+        // On filtre le tableau original
+        tweets = tweets.filter(t => String(t.id) !== idAchercher);
+        
+        // On met à jour le stockage et l'affichage
         localStorage.setItem('tweets', JSON.stringify(tweets));
-
-        // 3. On rafraîchit l'écran (Visuel)
         renderTweets();
     }
 }
@@ -305,35 +305,27 @@
     const input = document.getElementById('tweetInput');
     if (!input.value.trim() && !selectedMedia.data) return;
 
-    // Le tweet qu'on va afficher (il contient l'image/vidéo)
     const tweet = {
-        id: Date.now(),
+        // On crée un ID unique pour CHAQUE post
+        id: Date.now() + Math.floor(Math.random() * 1000), 
         content: input.value,
-        media: { ...selectedMedia }, 
+        // On fait une COPIE du média actuel
+        media: selectedMedia.data ? { ...selectedMedia } : { data: null, type: null },
         author: { ...currentUser },
         likes: []
     };
 
-    // On l'ajoute à notre liste de travail
     tweets.unshift(tweet);
-
-    // --- LA SOLUTION POUR LE POIDS ---
-    // On crée une version "légère" pour le localStorage (sans les données médias lourdes)
-    const tweetsLegers = tweets.map(t => ({
-        ...t,
-        media: { data: null, type: t.media.type } // On garde le type mais on vide la data
-    }));
-
-    try {
-        localStorage.setItem('tweets', JSON.stringify(tweetsLegers));
-    } catch (e) {
-        // Si même le texte est trop lourd (rare), on vide tout
-        console.error("LocalStorage saturé, sauvegarde impossible");
-    }
-
     renderTweets();
+
+    // --- CRUCIAL : ON VIDE TOUT POUR LE PROCHAIN POST ---
     input.value = "";
-    clearMedia();
+    selectedMedia = { data: null, type: null }; // On reset l'objet média
+    
+    const preview = document.getElementById('mediaPreview');
+    if (preview) preview.classList.add('hidden');
+    
+    saveData(); // Ta fonction de sauvegarde localStorage
 }
  
  function renderTweets() {
