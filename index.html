@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clone X </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=1.1">
+</head>
+
+<body>
+
+    <section id="welcomeSection" class="welcome-container">
+        <div class="welcome-left">
+            <i class="fa-brands fa-x-twitter big-x"></i>
+        </div>
+        <div class="welcome-right">
+            <h1>Ça se passe maintenant</h1>
+            <h2>Inscrivez-vous.</h2>
+            <button class="google-btn" onclick="showSection('registerSection')">
+                <i class="fa-brands fa-google"></i> S'inscrire avec Google
+            </button>
+            <button class="create-btn" onclick="showSection('registerSection')">Créez votre compte</button>
+            <p class="login-text-small">Vous avez déjà un compte ?</p>
+            <button class="login-btn" onclick="showSection('loginSection')">Se connecter</button>
+        </div>
+    </section>
+
+    <section id="registerSection" class="auth-section hidden">
+        <i class="fa-brands fa-x-twitter logo-small"></i>
+        <h2>Créer votre compte</h2>
+        <input id="registerName" type="text" placeholder="Nom">
+        <input id="registerEmail" type="email" placeholder="Email">
+        <input id="registerPassword" type="password" placeholder="Mot de passe">
+
+        <label class="dob-label">Date de naissance</label>
+        <div class="dob-container">
+            <input type="number" id="birthDay" placeholder="Jour">
+            <select id="birthMonth">
+                <option value="">Mois</option>
+                <option>Janvier</option>
+                <option>Février</option>
+                <option>Mars</option>
+                <option>Avril</option>
+                <option>Mai</option>
+                <option>Juin</option>
+                <option>Juillet</option>
+                <option>Août</option>
+                <option>Septembre</option>
+                <option>Octobre</option>
+                <option>Novembre</option>
+                <option>Décembre</option>
+            </select>
+            <input type="number" id="birthYear" placeholder="Année">
+        </div>
+        <button class="next-btn" onclick="register()">Suivant</button>
+    </section>
+
+    <section id="loginSection" class="auth-section hidden">
+        <i class="fa-brands fa-x-twitter logo-small"></i>
+        <h2>Connectez-vous à X</h2>
+        <input id="loginEmail" type="email" placeholder="Email ou nom d'utilisateur">
+        <input id="loginPassword" type="password" placeholder="Mot de passe">
+        <button class="next-btn" onclick="handleLogin(event)">Se connecter</button>
+        <p>Pas de compte ? <span onclick="showRegister()" class="link-text">S'inscrire</span></p>
+    </section>
+
+    <section id="welcomeUserSection" class="section hidden">
+        <div class="auth-section welcome-flow">
+            <i class="fa-brands fa-x-twitter logo-small" style="margin: 0 auto 30px auto; display: block;"></i>
+
+            <h2 id="welcomeTitle">Bienvenue sur X !</h2>
+
+            <p class="welcome-text">
+                Ton compte a été créé. Il est temps de découvrir ce qui se passe dans le monde en ce moment.
+            </p>
+
+            <button class="next-btn" onclick="showSection('appContainer')" style="margin-top: 40px;">
+                C'est parti
+            </button>
+        </div>
+    </section>
+
+    <div id="settingsSection" class="section" style="display: none;">
+        <div class="header">
+            <div class="header-content">
+                <i class="fa-solid fa-arrow-left" onclick="showSection('appContainer')" style="cursor: pointer;"></i>
+                <h2>Paramètres</h2>
+            </div>
+        </div>
+
+        <div class="settings-container">
+            <div class="settings-group">
+                <div class="settings-item" onclick="alert('Fonctionnalité bientôt disponible')">
+                    <i class="fa-regular fa-user"></i>
+                    <div class="settings-text">
+                        <strong>Votre compte</strong>
+                        <p>Consultez les informations de votre compte.</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3>Personnalisation</h3>
+
+                <div class="settings-item no-hover">
+                    <i class="fa-solid fa-palette"></i>
+                    <div class="settings-text">
+                        <strong>Mode d'affichage</strong>
+                        <div class="theme-options">
+                            <button class="theme-btn light-btn" onclick="setTheme('light')">Clair</button>
+                            <button class="theme-btn dim-btn" onclick="setTheme('dim')">Bleu Nuit</button>
+                            <button class="theme-btn dark-btn" onclick="setTheme('dark')">Noir</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-item no-hover">
+                    <i class="fa-solid fa-droplet"></i>
+                    <div class="settings-text">
+                        <strong>Couleur accentuée</strong>
+                        <div class="color-options">
+                            <div class="color-dot blue" onclick="setAccent('#1d9bf0')"></div>
+                            <div class="color-dot yellow" onclick="setAccent('#ffd400')"></div>
+                            <div class="color-dot pink" onclick="setAccent('#f91880')"></div>
+                            <div class="color-dot purple" onclick="setAccent('#7856ff')"></div>
+                            <div class="color-dot orange" onclick="setAccent('#ff7a00')"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <div class="settings-item logout" onclick="location.reload()">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <strong>Se déconnecter</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app hidden" id="appContainer">
+
+        <div id="usersList"></div>
+
+        <aside class="sidebar">
+            <div class="nav-links">
+                <i class="fa-brands fa-x-twitter logo-nav"></i>
+                <nav>
+                    <button class="nav-item" onclick="showPage('home')">
+                        <i class="fa-solid fa-house"></i> <span>Accueil</span>
+                    </button>
+
+                    <button class="nav-item" onclick="showPage('profile')">
+                        <i class="fa-solid fa-user"></i> <span>Profil</span>
+                    </button>
+
+                    <button class="nav-item" onclick="showPage('explorer')">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Explorer</span>
+                    </button>
+
+                    <button class="nav-item" onclick="showPage('notifications')">
+                        <i class="fa-solid fa-bell"></i> <span>Notifications</span>
+                    </button>
+
+                    <button class="nav-item" onclick="showPage('messages')">
+                        <i class="fa-solid fa-envelope"></i> <span>Messages</span>
+                    </button>
+
+                    <button class="nav-item" onclick="showPage('bookmarks')">
+                        <i class="fa-solid fa-bookmark"></i> <span>Signets</span>
+                    </button>
+                    <div class="nav-item" onclick="showSection('settingsSection')">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Paramètres</span>
+                    </div>
+
+                    <div class="nav-item" onclick="logout()">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Se déconnecter</span>
+                    </div>
+                </nav>
+                <button class="post-btn-sidebar" onclick="document.getElementById('tweetInput').focus()">Poster</button>
+            </div>
+            <div id="userProfileSide" class="profile-mini-card"></div>
+        </aside>
+
+        <main class="main-content">
+            <div id="page-home" class="page-content">
+                <div class="top-nav">
+                    <h3>Accueil</h3>
+                </div>
+
+                <div class="publish-box">
+                    <img src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png"
+                        class="avatar-small">
+                    <div class="input-wrapper">
+                        <textarea id="tweetInput" placeholder="Quoi de neuf ?"></textarea>
+
+                        <div id="mediaPreview" class="hidden" style="position:relative; margin-bottom:10px;">
+                            <button onclick="clearMedia()"
+                                style="position:absolute; right:10px; top:10px; background:rgba(0,0,0,0.6); color:white; border-radius:50%; border:none; cursor:pointer; width:30px; height:30px;">✕</button>
+                            <div id="previewContent"></div>
+                        </div>
+
+                        <div class="publish-actions">
+                            <div class="media-icons">
+                                <label for="postImage"><i class="fa-regular fa-image"
+                                        style="color:#1d9bf0; cursor:pointer; font-size:1.2rem;"></i></label>
+                                <input type="file" id="postImage" accept="image/*" class="hidden"
+                                    onchange="handleMediaSelect(this, 'image')">
+
+                                <label for="postVideo"><i class="fa-regular fa-file-video"
+                                        style="color:#1d9bf0; cursor:pointer; font-size:1.2rem; margin-left:15px;"></i></label>
+                                <input type="file" id="postVideo" accept="video/*" class="hidden"
+                                    onchange="handleMediaSelect(this, 'video')">
+                            </div>
+                            <button class="btn-post-main" onclick="postTweet()">Poster</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="tweetsContainer"></div>
+            </div>
+
+
+            <div id="page-profile" class="page-content hidden">
+                <div class="top-nav">
+                    <i class="fa-solid fa-arrow-left" onclick="showPage('home')" style="cursor: pointer;"></i>
+                    <h3 id="profNameTitle">Profil</h3>
+                </div>
+
+                <div class="profile-header">
+                    <div class="profile-banner">
+                        <img id="userBanner" src="https://images.unsplash.com/photo-1557683316-973673baf926"
+                            class="banner" style="width:100%; height:200px; object-fit:cover;">
+                    </div>
+
+                    <img id="userProfilePic"
+                        src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png"
+                        class="profile-pic">
+
+                    <button class="edit-profile-btn-outline" onclick="openEditModal()">Éditer le profil</button>
+                </div>
+
+                <div class="profile-info">
+                    <h2 id="profNameDisplay">Nom</h2>
+                    <p id="profHandleDisplay" class="handle">@handle</p>
+                    <p id="profBioDisplay" class="bio">Passionné de code | Building X Clone 🚀</p>
+
+                    <p>
+                        <span id="followersCount">0</span> abonnés •
+                        <span id="followingCount">0</span> abonnements
+                    </p>
+                </div>
+            </div>
+            <div id="page-explorer" class="page-content hidden">
+                <div class="explorer-header" style="padding: 15px; border-bottom: 1px solid #333;">
+                    <input type="text" placeholder="Chercher sur X"
+                        style="width: 100%; padding: 10px; border-radius: 20px; border: none; background: #202327; color: white;">
+                </div>
+            </div>
+
+            <div id="page-notifications" class="page-content hidden">
+                <div class="top-nav">
+                    <h3>Notifications</h3>
+                </div>
+
+                <div style="padding:20px; color:#71767b;">
+                    Aucune notification pour le moment.
+                </div>
+            </div>
+
+            <div id="page-messages" class="page-content hidden">
+                <div class="top-nav">
+                    <h3>Messages</h3>
+                </div>
+
+                <div style="padding:20px; color:#71767b;">
+                    Tes messages apparaîtront ici.
+                </div>
+            </div>
+
+            <div id="page-bookmarks" class="page-content hidden">
+                <div class="top-nav">
+                    <h3>Signets</h3>
+                </div>
+
+                <div style="padding:20px; color:#71767b;">
+                    Aucun tweet sauvegardé.
+                </div>
+
+
+                <div class="trends-container">
+                    <h2 style="padding: 15px;">Tendances pour vous</h2>
+
+                    <div class="trend-item" style="padding: 15px; cursor: pointer; border-bottom: 1px solid #111;">
+                        <span style="color: #71767b; font-size: 13px;">Politique · Tendances</span>
+                        <div style="font-weight: bold; margin: 5px 0;">#JavaScript</div>
+                        <span style="color: #71767b; font-size: 13px;">45,2k Tweets</span>
+                    </div>
+
+                    <div class="trend-item" style="padding: 15px; cursor: pointer; border-bottom: 1px solid #111;">
+                        <span style="color: #71767b; font-size: 13px;">Sport · Tendances</span>
+                        <div style="font-weight: bold; margin: 5px 0;">#ChampionsLeague</div>
+                        <span style="color: #71767b; font-size: 13px;">120k Tweets</span>
+                    </div>
+                </div>
+            </div>
+            </section>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Chercher sur X">
+            </div>
+
+            <div class="trends">
+                <h3>Ce qui se passe</h3>
+                <div class="trend-item"><span>Tendances</span><br><strong>#JavaScript</strong><br><span>12k posts</span>
+                </div>
+                <div class="trend-item"><span>Sport</span><br><strong>#Football</strong><br><span>85k posts</span></div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="editProfileModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="header-left">
+                    <i class="fa-solid fa-xmark" onclick="closeEditModal()"></i>
+                    <h3>Éditer le profil</h3>
+                </div>
+                <button class="save-btn" onclick="saveProfile()">Enregistrer</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Nom</label>
+                    <input type="text" id="editName" placeholder="Votre nom">
+                </div>
+
+                <div class="input-group">
+                    <label>Bio</label>
+                    <textarea id="editBio" placeholder="Votre bio..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Image de bannière</label>
+                    <input type="file" id="editBannerFile" accept="image/*" style="padding-top: 10px; border: none;">
+                    <p style="font-size: 11px; color: #71767b; margin-top: 5px;">Format recommandé : rectangulaire
+                        (1500x500)</p>
+                </div>
+
+                <div class="input-group">
+                    <label for="editPhotoFile">Photo de profil (Format Carré)</label>
+                    <input type="file" id="editPhotoFile" accept="image/*" onchange="handleProfilePreview(this)">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="mobile-nav">
+        <i class="fa-solid fa-house" onclick="showSection('appContainer')"></i>
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-solid fa-bell"></i>
+        <i class="fa-solid fa-envelope"></i>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
