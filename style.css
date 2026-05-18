@@ -178,9 +178,22 @@ body {
 
 .auth-section input,
 .auth-section select {
-    margin-bottom: 16px;
-    /* Espace vertical entre chaque champ */
-    padding: 16px;
+    background-color: black; /* Fond noir pour se fondre dans la page */
+    border: 1px solid #333639; /* Bordure grise foncée subtile */
+    color: white;
+    padding: 16px 12px;
+    border-radius: 4px; /* X utilise des angles très légèrement arrondis pour les inputs */
+    font-size: 17px;
+    margin-bottom: 20px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/* L'effet bleu quand on clique dans le champ */
+.auth-section input:focus,
+.auth-section select:focus {
+    border-color: var(--brand-color);
 }
 
 /* Espace spécifique pour le label "Date de naissance" */
@@ -195,17 +208,37 @@ body {
     display: flex;
     gap: 12px;
     width: 100%;
+    margin-top: 10px;
 }
 
-.dob-container input,
+/* Le mois prend 2 fois plus de place que le jour ou l'année */
 .dob-container select {
+    flex: 2; 
+    cursor: pointer;
+    background-color: black;
+    color: white;
+    border: 1px solid #333;
+    padding: 16px;
+    border-radius: 4px;
+    appearance: none; /* Enlève le style par défaut */
+}
+
+.dob-container input {
     flex: 1;
+    background-color: black;
+    color: white;
+    border: 1px solid #333;
+    padding: 16px;
+    border-radius: 4px;
 }
 
-.auth-section input:focus {
-    border-color: var(--brand-color);
+/* Optionnel : Ajoute une petite flèche personnalisée pour le select */
+.dob-container select {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 18px;
 }
-
 /* --- Boutons de Bienvenue --- */
 .welcome-right button {
     width: 300px;
@@ -249,20 +282,20 @@ body {
 /* --- Bouton SUIVANT / SE CONNECTER (Grand Format) --- */
 .next-btn {
     width: 100%;
-    padding: 12px;
-    margin-top: 20px;
-    border-radius: 25px;
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 9999px; /* Cercle parfait sur les bords */
     border: none;
-    font-weight: bold;
+    font-weight: 700; /* Plus gras pour l'impact */
     font-size: 16px;
     cursor: pointer;
-    background-color: #eff3f4;
+    background-color: white; /* Contrastant */
     color: black;
     transition: background 0.2s;
 }
 
 .next-btn:hover {
-    background-color: #d7dbdc;
+    background-color: #e6e6e6;
 }
 
 /* ===================================================
